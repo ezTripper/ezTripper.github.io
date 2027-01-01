@@ -27,3 +27,7 @@
 .id-import label{margin:0}
 .id-import .btn{height:35px}
 @media(max-width:850px){.id-import{grid-template-columns:1fr}}
+
+.badge-size-note{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 10px;background:#111116;border:1px solid #373640;border-radius:7px;color:#c9c5d0;font-size:11px}
+.badge-size-note strong{font-size:14px;color:#fff}
+.badge-size-note small{font-size:10px;color:#92909d}
