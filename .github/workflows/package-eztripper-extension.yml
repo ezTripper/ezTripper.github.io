@@ -6,6 +6,7 @@ on:
     branches: [gh-pages]
     paths:
       - "7tv-paints-badges/extension/**"
+      - "7tv-paints-badges/data/users.json"
       - ".github/workflows/package-eztripper-extension.yml"
 
 permissions:
@@ -17,6 +18,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate extension scripts and manifest
+        run: |
+          node --check 7tv-paints-badges/extension/content.js
+          node --check 7tv-paints-badges/extension/popup.js
+          node -e "JSON.parse(require('fs').readFileSync('7tv-paints-badges/extension/manifest.json', 'utf8'))"
       - name: Create extension ZIP
         run: |
           cd 7tv-paints-badges
