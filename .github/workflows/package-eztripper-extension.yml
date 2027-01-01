@@ -1,0 +1,30 @@
+name: Package ezTripper Twitch extension
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [gh-pages]
+    paths:
+      - "7tv-paints-badges/extension/**"
+      - ".github/workflows/package-eztripper-extension.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Create extension ZIP
+        run: |
+          cd 7tv-paints-badges
+          zip -r ../eztripper-paints-badges-extension.zip extension
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: eztripper-paints-badges-extension
+          path: eztripper-paints-badges-extension.zip
+          if-no-files-found: error
+          retention-days: 30
