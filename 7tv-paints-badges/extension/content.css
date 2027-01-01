@@ -1,0 +1,13 @@
+.eztripper-custom-badges {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 2px;
+  margin-inline-end: 4px;
+}
+.eztripper-custom-badges img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  vertical-align: middle;
+}
