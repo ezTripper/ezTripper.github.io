@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "ezTripper Paints & Badges for 7TV",
+  "version": "0.1.0",
+  "description": "Показывает одобренные пользовательские Paints и Badges из каталога ezTripper в чате Twitch.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.twitch.tv/*",
+    "https://eztripper.github.io/*"
+  ],
+  "action": {
+    "default_title": "ezTripper Paints & Badges",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.twitch.tv/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
