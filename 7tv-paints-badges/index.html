@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111114"><meta name="description" content="Редактор 7TV Paints и Badges — нативный экспорт, таймлайн, каталог и подготовка заявок.">
+<title>7TV Paints & Badges Studio</title><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <a class="brand" href="#"><span class="brand-icon">7</span><span>paint<span class="accent">&</span>badge</span></a>
+ <div class="side-caption">СТУДИЯ</div>
+ <button class="nav active" data-tab="paint"><span>◈</span> Paints</button>
+ <button class="nav" data-tab="badge"><span>✦</span> Badges</button>
+ <button class="nav" data-tab="catalog"><span>▦</span> Каталог</button>
+ <button class="nav" data-tab="moderation"><span>✓</span> Модерация <i id="queue-count">0</i></button>
+ <div class="side-bottom"><span class="status"></span> Локальная студия<p>Черновики хранятся в этом браузере. Ничего не отправляется без твоего действия.</p></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">EZTRIPPER / CREATOR STUDIO</div><h1 id="page-title">Редактор Paints</h1></div><div class="actions"><span class="draft-pill">● Черновик</span><button class="btn ghost" id="reset">Сбросить</button><button class="btn primary" id="save">Сохранить</button></div></header>
+<section id="paint-tab" class="tab-layout">
+ <div class="editor">
+  <div class="heading"><div><h2>Оформление ника</h2><p>Редактирование нативной структуры CosmeticPaint 7TV.</p></div><span class="tag">PAINT / 7TV</span></div>
+  <article class="panel">
+   <label>Название<input id="paint-name" maxlength="64" value="Purple Nebula"></label>
+   <div class="cols"><label>Базовый цвет<input id="base-color" type="color" value="#ffffff"></label><label>Насыщенность предпросмотра<select id="preview-size"><option value="16">Обычный текст</option><option value="22" selected>Крупный текст</option><option value="30">Заголовок</option></select></label></div>
+   <div class="panel-head"><div><h3>Градиентные слои</h3><p>7TV поддерживает несколько слоёв: linear, radial, conic и URL.</p></div><button class="btn small" id="add-layer">＋ Слой</button></div>
+   <div id="layers" class="layers"></div>
+  </article>
+  <article class="panel">
+   <div class="panel-head"><div><h3>Тени и текст</h3><p>Параметры, которые понимает рендерер Paint в 7TV.</p></div><button class="btn small" id="add-shadow">＋ Тень</button></div>
+   <div id="shadows" class="shadow-list"></div>
+   <div class="rule"></div>
+   <div class="cols three">
+    <label>Жирность<select id="font-weight"><option value="0">Как в чате</option><option value="4">400</option><option value="5">500</option><option value="6">600</option><option value="7" selected>700</option><option value="8">800</option><option value="9">900</option></select></label>
+    <label>Трансформация<select id="text-transform"><option value="">Без изменений</option><option value="uppercase">ВЕРХНИЙ РЕГИСТР</option><option value="lowercase">нижний регистр</option><option value="capitalize">Каждое Слово</option></select></label>
+    <label>Обводка, px<input id="stroke-width" type="number" min="0" max="8" step=".1" value="0"></label>
+   </div>
+   <label class="inline-label">Цвет обводки <input id="stroke-color" type="color" value="#ffffff"></label>
+  </article>
+  <article class="panel timeline-panel">
+   <div class="panel-head"><div><h3>Таймлайн анимации студии</h3><p>Ключевые кадры используются в расширенном формате проекта, не в нативном CosmeticPaint 7TV.</p></div><button class="btn small" id="add-keyframe">＋ Ключевой кадр</button></div>
+   <div class="timeline-controls"><label>Длительность, сек<input id="duration" type="number" min="0.5" max="60" step=".5" value="4"></label><label>Повтор<select id="loop"><option value="infinite">Бесконечно</option><option value="1">Один раз</option><option value="3">3 раза</option></select></label><label>Текущее время<input id="key-time" type="number" min="0" max="60" step=".1" value="0"></label></div>
+   <div class="timeline-track" id="timeline"><div class="track-line"></div><div class="playhead" id="playhead"></div></div>
+   <div id="keyframes" class="keyframes"></div>
+   <div class="cols three"><label>Смещение X, px<input id="kf-x" type="number" value="0" step="1"></label><label>Масштаб<input id="kf-scale" type="number" value="1" min=".1" max="3" step=".05"></label><label>Прозрачность<input id="kf-opacity" type="number" value="1" min="0" max="1" step=".05"></label></div>
+   <label>Easing<select id="kf-easing"><option value="linear">linear</option><option value="ease">ease</option><option value="ease-in">ease-in</option><option value="ease-out">ease-out</option><option value="ease-in-out" selected>ease-in-out</option></select></label>
+   <div class="row-actions"><button class="btn small" id="preview-animation">▶ Предпросмотр анимации</button><button class="btn small ghost" id="delete-keyframe">Удалить выбранный кадр</button></div>
+  </article>
+  <div class="row-actions"><button class="btn primary" id="export-native">Экспорт нативного Paint 7TV</button><button class="btn" id="export-project">Экспорт проекта + таймлайн</button></div>
+ </div>
+ <aside class="preview">
+  <div class="heading"><div><h2>Предпросмотр чата</h2><p>Визуальная проверка оформления</p></div><span class="live">● LIVE</span></div>
+  <div class="chat"><div class="chat-head">ЧАТ ТРАНСЛЯЦИИ <span>1 284</span></div><div class="messages">
+   <div class="message"><time>12:41</time><b class="badge-demo gold">★</b><strong class="painted" id="paint-preview">ezTripper</strong><span>: Всем привет!</span></div>
+   <div class="message"><time>12:42</time><strong class="other">NightOwl</strong><span>: Как вам новый дизайн?</span></div>
+   <div class="message"><time>12:43</time><strong class="mod">moderator</strong><span>: Выглядит отлично!</span></div>
+   <div class="message"><time>12:44</time><b class="badge-demo purple">✦</b><strong class="painted">ezTripper</strong><span>: Проверяем новый Paint.</span></div>
+  </div><div class="chat-foot">Отправить сообщение <span>☺　⚙</span></div></div>
+  <div class="notice"><b>Важно о совместимости</b><p>Нативный экспорт содержит поля, используемые исходным редактором 7TV. Анимационный таймлайн сохраняется отдельно: официальный Paint-рендерер не исполняет произвольные keyframes.</p></div>
+  <div class="panel compact"><h3>Идентификатор Twitch</h3><p>Для локального назначения оформления укажи числовой Twitch User ID.</p><input id="twitch-id" inputmode="numeric" placeholder="Например, 123456789"><button class="btn small" id="assign-paint">Подготовить назначение</button></div>
+ </aside>
+</section>
+<section id="badge-tab" class="tab-layout hidden">
+ <div class="editor">
+  <div class="heading"><div><h2>Редактор Badges</h2><p>Загрузка изображения и подготовка метаданных значка.</p></div><span class="tag">BADGE / ASSET</span></div>
+  <article class="panel">
+   <label>Название<input id="badge-name" value="Nebula Star" maxlength="64"></label>
+   <label>Файл PNG, GIF, WebP или APNG<input id="badge-file" type="file" accept="image/png,image/gif,image/webp,.apng"></label>
+   <p class="hint">Файл обрабатывается локально. Исходник можно скачать в составе пакета заявки; удалённая загрузка в CDN здесь не имитируется.</p>
+   <div class="cols"><label>Цвет фона<input id="badge-bg" type="color" value="#7846c8"></label><label>Форма<select id="badge-shape"><option value="square">Квадрат</option><option value="rounded" selected>Скруглённый</option><option value="circle">Круг</option></select></label></div>
+   <div class="cols"><label>Размер предпросмотра<input id="badge-size" type="number" min="16" max="96" value="28"></label><label>Подпись / alt<input id="badge-alt" value="Nebula Star" maxlength="80"></label></div>
+   <div class="row-actions"><button class="btn primary" id="export-badge">Экспорт пакета Badges</button><button class="btn" id="clear-badge">Очистить файл</button></div>
+  </article>
+  <article class="panel"><h3>Нативная структура 7TV</h3><p>В текущем расширении BADGE использует <code>data.host.url</code> и список <code>data.host.files</code>. До размещения файла в совместимом CDN нельзя сформировать рабочий публичный Cosmetic Badge. Экспорт пакета сохранит файл и manifest для дальнейшей публикации.</p></article>
+ </div>
+ <aside class="preview"><div class="heading"><div><h2>Предпросмотр значка</h2><p>В контексте сообщения</p></div></div><div class="chat"><div class="chat-head">ЧАТ ТРАНСЛЯЦИИ</div><div class="messages"><div class="message badge-line"><time>12:45</time><span id="badge-preview" class="badge-preview">✦</span><strong class="painted">ezTripper</strong><span>: Значок рядом с ником.</span></div></div></div><div class="notice"><b>Поддержка анимации</b><p>GIF и WebP-анимация воспроизводятся браузером в предпросмотре. Проверка размера, кадров и CDN-публикация будут отдельным этапом.</p></div></aside>
+</section>
+<section id="catalog-tab" class="hidden">
+ <div class="heading"><div><h2>Каталог</h2><p>Публичные записи загружаются из data/*.json. Черновики не считаются одобренными.</p></div><button class="btn small" id="reload-catalog">Обновить</button></div><div class="catalog-grid" id="catalog-list"></div>
+</section>
+<section id="moderation-tab" class="hidden">
+ <div class="heading"><div><h2>Модерация</h2><p>Локальная очередь заявок и подготовка пакетов для GitHub review.</p></div><span class="tag">OWNER / MODERATOR</span></div>
+ <article class="panel"><div class="moderation-callout"><b>Модель доступа</b><p>Пока приложение статическое, этот экран не является защищённой админ-панелью. Статус можно менять только в локальном браузере. Публикация в официальный каталог должна происходить после проверки PR и merge уполномоченным модератором.</p></div><div id="moderation-list"></div></article>
+</section>
+<footer>EZTRIPPER • 7TV PAINTS & BADGES • COMMUNITY PROJECT, NOT AFFILIATED WITH 7TV</footer>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="./app.js"></script>
+</body></html>
